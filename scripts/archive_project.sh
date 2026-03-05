@@ -49,6 +49,21 @@ echo "Archiving current project to: $ARCHIVE_NAME"
 # Create archive directory if it doesn't exist
 mkdir -p "$ARCHIVE_DIR"
 
+# Final git snapshot + worktree cleanup (if project has git tracking)
+if [ -d "$WORKSPACE_DIR/.git" ]; then
+    cd "$WORKSPACE_DIR"
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+    # Final commit
+    "$SCRIPT_DIR/snapshot.sh" "[research-lead] chore: final snapshot before archive" 2>/dev/null \
+        || echo "  (nothing to snapshot — working tree clean)"
+
+    # Detach any remaining worktrees cleanly
+    git worktree prune 2>/dev/null || true
+
+    cd "$PROJECT_ROOT"
+fi
+
 # Move workspace/current to archive
 mv "$WORKSPACE_DIR" "$ARCHIVE_PATH"
 

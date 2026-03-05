@@ -273,3 +273,28 @@ See `system/protocols/audit-log.md` for entry format and type definitions.
 - Check all outputs against both design-conventions.md standards AND project design-tokens.md values
 - Never approve output without completing your review checklist
 - Escalate unresolved issues to design-lead
+
+## Git Tracking Protocol
+
+When design-lead opens a PR, you will find the PR file at `workspace/current/prs/pr-NNN-<slug>.md` and a notification in `workspace/current/communications/pr-NNN-log.md`.
+
+### Reviewing a PR
+1. Read the PR file: diff stats, full diff, and task description
+2. Apply your full design review checklist to the diff
+3. Write your verdict in the **## Review** section of the PR file:
+   - **Approved:** Write `approved` and a brief justification
+   - **Changes requested:** Write `changes-requested` with specific issues (component, token, accessibility concern)
+4. Update `status:` field in the PR frontmatter to `approved` or `changes-requested`
+5. Append your verdict to `communications/pr-NNN-log.md`:
+
+```markdown
+### <timestamp> — Review verdict: approved / changes-requested
+<brief summary of verdict>
+research-lead: please call merge_task.sh for this PR.   ← include only if approved
+```
+
+### Subtask branch review
+You also review subtask branches for design specialists. Call `merge_subtask.sh` after approving a subtask:
+```
+scripts/merge_subtask.sh subtask/<task-slug>/<agent-name> task/phase<N>/design/<slug>
+```

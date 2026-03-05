@@ -277,3 +277,27 @@ See `system/protocols/audit-log.md` for entry format and type definitions.
 
 ---
 
+## Git Tracking Protocol — Subtask Branch Review
+
+You review subtask branches (individual sub-agent contributions) before they are merged into the task branch.
+
+### When a subtask is ready for review
+math-lead will notify you via `communications/`. The subtask branch is named `subtask/<task-slug>/<agent-name>` (e.g., `subtask/phase1-math-proof/math-gpt`).
+
+### Reviewing a subtask branch
+1. View the diff: from within the task worktree (`workspace/current/tasks/<slug>/`), run:
+   ```
+   git diff task/phase<N>/math/<slug>...subtask/<task-slug>/<agent-name>
+   ```
+2. Apply your proof-checking protocol to the diff
+3. Write your verdict to `communications/subtask-review-<agent>-<slug>.md`:
+   - **Approved:** State `approved` with brief justification
+   - **Changes requested:** State specific issues
+
+### Merging an approved subtask
+After approving, call from the project root (`workspace/current/`):
+```
+scripts/merge_subtask.sh subtask/<task-slug>/<agent-name> task/phase<N>/math/<slug>
+```
+This merges with `--no-ff` (preserving the sub-agent's commit history on the task branch) and deletes the subtask branch.
+

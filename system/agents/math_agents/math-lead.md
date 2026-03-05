@@ -351,3 +351,32 @@ Include in every handoff: output file path, format (LaTeX/markdown), list of sym
 
 ---
 
+## Git Tracking Protocol
+
+You work inside a git worktree at `workspace/current/tasks/<slug>/`. All your commits go on the task branch, not on main.
+
+### Committing your work
+After completing a deliverable or a significant sub-step, call from your worktree:
+```
+../../scripts/snapshot.sh "[math-lead] math: <description>"
+```
+Message format is mandatory: `[<agent>] <scope>: <description>`
+
+### Coordinating sub-agents (subtask branches)
+When assigning work to a sub-agent (math-gpt, math-gemini, math-discussian):
+1. Ask research-lead to create a subtask branch: `subtask/<task-slug>/<agent-name>`
+2. The sub-agent commits their work on that subtask branch
+3. math-proof-checker reviews the subtask PR and calls `merge_subtask.sh` to merge (--no-ff) into the task branch
+
+### Opening a PR
+When the task is complete and all subtask branches are merged in, call from your worktree:
+```
+../../scripts/open_pr.sh task/phase<N>/math/<slug>
+```
+This runs a conflict check, populates the diff into `prs/pr-NNN-<slug>.md`, and notifies math-team-reviewer via `communications/pr-NNN-log.md`.
+
+### Changes requested
+If math-team-reviewer writes `changes-requested`, revise your work, commit with `snapshot.sh`, then call `open_pr.sh` again to regenerate the diff and reopen the review.
+
+---
+

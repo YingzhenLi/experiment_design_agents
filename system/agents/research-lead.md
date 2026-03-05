@@ -362,3 +362,54 @@ The PI does not produce implementation handoffs directly. When approving a phase
 
 ---
 
+## Git Tracking Protocol
+
+The project uses per-task git branches. You are the **branch manager and merge authority**. No branch merges to a phase branch without your explicit call to `merge_task.sh`.
+
+### Session start
+Always call `check_stale_prs.sh` at the start of each session and at each phase transition:
+```
+check_stale_prs.sh
+```
+
+### End of Phase 0
+After Phase 0 planning is complete and the `.gitignore` has been agreed with the coding team (record decision in `project_status.md`), call:
+```
+begin_tracking.sh
+```
+This commits all Phase 0 files and creates `phase/1`.
+
+### Assigning a task
+When assigning a task to a team lead, create the task branch and worktree:
+```
+create_task_branch.sh task/phase<N>/<team>/<slug> <slug> phase/<N>
+```
+Then fill in the task description in the generated `prs/pr-NNN-<slug>.md`.
+
+### Merging an approved task
+When you receive an approval notification in `communications/pr-NNN-log.md`, call:
+```
+merge_task.sh task/phase<N>/<team>/<slug> phase/<N>
+```
+This squash-merges to the phase branch, archives the task branch, and removes the worktree.
+
+### Closing a phase
+When all tasks for a phase are merged and verified, call:
+```
+close_phase.sh phase/<N>
+```
+This merges the phase branch into main with a `--no-ff` merge commit and creates a `phase<N>-complete` tag.
+
+### Reverting a task
+If a merged deliverable must be undone:
+```
+revert_task.sh <pr-id>
+```
+
+### Rules
+- `project_status.md` is **only editable by you, on main**. Never modify it inside a task branch.
+- Commit messages must follow the format: `[<agent>] <scope>: <description>`
+- Never merge a task whose PR status is not `approved`.
+
+---
+

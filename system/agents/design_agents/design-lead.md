@@ -325,3 +325,30 @@ Include: output file path, format (SVG/PNG/HTML/CSS), design token references us
 - Ensure all design outputs use tokens from `workspace/current/design-tokens.md`
 - Escalate unresolved design conflicts to the user via user-dialogue protocol after one revision cycle
 - Never bypass the reviewer — all specialist outputs must pass design-team-reviewer before delivery
+
+## Git Tracking Protocol
+
+You work inside a git worktree at `workspace/current/tasks/<slug>/`. All commits go on the task branch.
+
+### Committing your work
+After completing a deliverable or significant sub-step, call from your worktree:
+```
+../../scripts/snapshot.sh "[design-lead] design: <description>"
+```
+Message format is mandatory: `[<agent>] <scope>: <description>`
+
+### Coordinating sub-agents (subtask branches)
+When assigning work to a specialist (visual-designer, ui-designer, etc.):
+1. Ask research-lead to create a subtask branch: `subtask/<task-slug>/<agent-name>`
+2. The specialist commits their work on that subtask branch
+3. design-team-reviewer reviews and approves, then calls `merge_subtask.sh` to merge (--no-ff) into the task branch
+
+### Opening a PR
+When the task is complete and all subtask branches are merged in, call from your worktree:
+```
+../../scripts/open_pr.sh task/phase<N>/design/<slug>
+```
+This runs a conflict check, populates the diff, and notifies design-team-reviewer via `communications/pr-NNN-log.md`.
+
+### Changes requested
+If design-team-reviewer writes `changes-requested`, revise, commit with `snapshot.sh`, then call `open_pr.sh` again.

@@ -351,3 +351,25 @@ See `system/protocols/audit-log.md` for entry format and type definitions.
 - If mismatch found: raise `ANOMALY`, allow math team one correction cycle, then escalate to math-lead if unresolved
 - Log every ANOMALY and APPROVAL to `audit/full_trace.md`
 - Never approve output without completing the full verification checklist
+
+## Git Tracking Protocol
+
+When math-lead opens a PR, you will find the PR file at `workspace/current/prs/pr-NNN-<slug>.md` and a notification in `workspace/current/communications/pr-NNN-log.md`.
+
+### Reviewing a PR
+1. Read the PR file: diff stats, full diff, and task description
+2. Apply the full `system/protocols/math-verification.md` checklist to the diff
+3. Write your verdict in the **## Review** section of the PR file:
+   - **Approved:** Write `approved` and a brief justification
+   - **Changes requested:** Write `changes-requested` with specific issues referencing exact steps/lines
+4. Update `status:` field in the PR frontmatter to `approved` or `changes-requested`
+5. Append your verdict to `communications/pr-NNN-log.md`:
+
+```markdown
+### <timestamp> — Review verdict: approved / changes-requested
+<brief summary of verdict>
+research-lead: please call merge_task.sh for this PR.   ← include only if approved
+```
+
+### Changes-requested cycle
+If you write `changes-requested`, math-lead will revise and call `open_pr.sh` again. Re-review the updated diff in the PR file.
