@@ -11,3 +11,8 @@
 !archive/
 archive/*
 !archive/.gitkeep
+
+# Track template_project structure
+!template_project/
+!template_project/**/
+!template_project/**/.gitkeep
