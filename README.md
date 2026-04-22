@@ -37,6 +37,7 @@ Python ≥ 3.10 required.
 ```bash
 ./scripts/new_project.sh
 ```
+This copies `workspace/template_project/` into `workspace/current/` so you can fill in a brief and start a campaign.
 
 **3. Fill in your brief**
 Edit `workspace/current/user_brief.md` with your variables, objectives, constraints, and budget.
@@ -75,8 +76,8 @@ system/
   conventions/      chemistry-conventions
   templates/        user-brief-template, project-status-template
 workspace/
-  current/          active campaign (gitignored)
-  archive/          completed campaigns (gitignored)
+  current/          active campaign created from template_project (gitignored)
+  template_project/ sample project copied by scripts/new_project.sh
 scripts/
   new_project.sh
   archive_project.sh
@@ -84,9 +85,6 @@ tests/
   unit/             domain validation, mode routing, history append
   workflow/         tell/ask loop, constraints, wait state, gates
   e2e/              single-objective and multi-objective smoke tests
-docs/
-  system-user-manual.md
-  glossary.md
 ```
 
 ---

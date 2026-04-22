@@ -68,8 +68,8 @@ You can work on multiple projects by:
 
 **Option 1: Use archive as working area**
 ```bash
-# Create project in archive directly
-cp -r ../examples/template_project archive/project_2/
+# Copy an existing project into archive if you want a second working area
+cp -r archive/20260216_my_project archive/project_2/
 # Work in archive/project_2/
 ```
 
@@ -107,11 +107,7 @@ Or track archive:
 
 ### Sharing a Project?
 
-```bash
-# Copy project to examples with descriptive name
-cp -r archive/20260216_my_project ../examples/my_example_project/
-# Add README.md explaining what it demonstrates
-```
+Copy the project to another location, or version it directly with git if you want to share or preserve it.
 
 ---
 
@@ -123,7 +119,7 @@ cp -r archive/20260216_my_project ../examples/my_example_project/
 - ✅ No accidental commits of preliminary results
 - ✅ Full control over what gets shared
 
-Only share projects when ready (copy to examples/ or version control separately).
+Only share projects when ready (copy elsewhere or version control separately).
 
 ---
 
