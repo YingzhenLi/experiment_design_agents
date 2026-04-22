@@ -1,3 +1,10 @@
 workspace/current/
 workspace/archive/
+.DS_Store
 .DS_store
+task_plan.md
+findings.md
+progress.md
+tasks/
+.claude/
+.worktrees/
