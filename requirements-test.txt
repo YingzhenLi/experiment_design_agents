@@ -1,0 +1,6 @@
+bofire>=0.0.14
+torch
+botorch
+pytest
+pandas
+numpy
