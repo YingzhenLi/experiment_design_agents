@@ -1,6 +1,12 @@
-bofire>=0.0.14
-torch
-botorch
-pytest
+# Run tests in the pytorch conda environment:
+#   conda run -n pytorch python -m pytest tests/ -v
+#
+# Required packages (already present in the pytorch env):
+bofire>=0.3.1
+botorch>=0.17.2
+torch>=2.0
 pandas
 numpy
+pytest
+pymoo
+cvxpy<1.6
